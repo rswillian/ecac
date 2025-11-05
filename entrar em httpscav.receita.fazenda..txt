@@ -1,0 +1,29 @@
+entrar em: https://cav.receita.fazenda.gov.br/autenticacao/login
+clicar em: "btn_gov"= #login-dados-certificado > p:nth-child(2) > input[type=image]
+clicar em: "btn_login"= #login-certificate;
+criar logica de seleção de certificado;
+esperar tela carregar;
+clicar em: "btn_perfil"= #btnPerfil > span;
+precisa de uma lista de cnpjs;
+vai ter que ter uma função de while para os próximos passos;
+preencher input com os cnpjs um por vez: "input júri" = #txtNIPapel2;
+clicar em: "ipt_alt"= #formPJ > input.submit;
+esperar carregar ate ficar visível e depois clicar: "btn_sn"= #btn266 > a;
+time.sleep(1);
+clicar em: "btn_pgd"= #containerServicos266 > div:nth-child(2) > ul > li:nth-child(5) > a;
+
+esperar carregar esse elemento = body > div.wrapper > div > div:nth-child(2);
+clicar em: "btn_dm"= #accordion > div:nth-child(1) > div.panel-heading.title-menu > h4;
+clicar em: "btn_con"= #collapseOne > div > table > tbody > tr:nth-child(3) > td > a;
+preencher input com ano atual "ipt_ano"= #ano;
+clicar em: "btn_ano"= body > div.wrapper > div > div:nth-child(2) > div.col-md-10.col-sm-9 > div.container-fluid > div > div > div:nth-child(2) > div > form > div > button;
+if
+se elemento carregar:
+body > div.wrapper > div > div:nth-child(2) > div.col-md-10.col-sm-9 > div.container-fluid > div > div > div:nth-child(2) > table; 
+tirar print;
+clicar em: "btn_perfil";
+fim do while.
+else
+não carregou:
+clicar em: "btn_perfil"
+começa o while de novo com o próximo CNPJ da lista
